@@ -1,39 +1,53 @@
 # Nigeria Bank Logos
 
-A Nigeria Bank Logos is a specialized repository designed to store and deliver Nigeria banks' logos through the Js Delivr CDN. This CDN ensures efficient and reliable distribution of static logo files.
+Logos for Nigerian banks, microfinance banks, mobile money operators and payment service providers, served through the jsDelivr CDN. Each logo is a PNG named by the institution's six-digit NIP (NIBSS Instant Payment) code.
 
-## Usage Guide
+## Files
 
-To incorporate logo assets from this CDN into your project, you can utilize the following URLs:
+- `banks.json`: every institution as `{ "code": "<NIP code>", "name": "<name>" }`, sorted by name.
+- `logos/<code>.png`: the logo for that code.
+- `missing.txt`: codes in `banks.json` that have no logo yet.
+
+## Usage
+
+Request a logo by its NIP code:
 
 ```bash
-https://cdn.jsdelivr.net/gh/wovenfinance/cdn@main/logos/<bankcode.png>
+https://cdn.jsdelivr.net/gh/Zfinix/bank-image-cdn@main/logos/<code>.png
 ```
 
-For instance, if you wish to include the Access Bank logo from the `logos` directory of the `main` branch, the URL would be:
+For example, the GTBank logo (`000013`):
 
 ```bash
-https://cdn.jsdelivr.net/gh/wovenfinance/cdn@main/logos/000014.png
+https://cdn.jsdelivr.net/gh/Zfinix/bank-image-cdn@main/logos/000013.png
 ```
 
-To optimize browser caching and enhance performance, it is recommended to specify a particular release tag or branch name instead of relying on the default `main` branch.
+The bank list itself:
 
-## Contributing to the project
+```bash
+https://cdn.jsdelivr.net/gh/Zfinix/bank-image-cdn@main/banks.json
+```
 
-Contributions to this repository are highly encouraged. If you have any bank logo that you would like to share through this repository, please follow these steps:
+jsDelivr caches `@main`, so a change can take a while to show up. Pin a commit sha or a release tag instead of `main` so a logo you depend on never changes under you:
 
-1. Fork the repository to your own GitHub account.
-2. Create a new branch with a descriptive name for your asset.
-3. Add your static asset to the appropriate directory within the repository.
-4. Submit a pull request to the `main` branch of this repository.
-5. Your pull request will undergo review, and if accepted, your asset will be merged into the CDN.
+```bash
+https://cdn.jsdelivr.net/gh/Zfinix/bank-image-cdn@<commit-sha>/logos/000013.png
+```
 
-Please ensure that your contributions adhere to the guidelines and best practices set forth by this repository. Additionally, it is essential to consider any licensing restrictions or copyright issues associated with the assets you contribute.
+## Contributing
 
-## Issues and Support
+1. Fork the repository and create a branch.
+2. Add or replace `logos/<code>.png`, using the six-digit NIP code as the file name, and add the institution to `banks.json` if it is new.
+3. Take the logo from the institution's own website or app icon, and say where it came from in the pull request.
+4. Remove the code from `missing.txt` if it was listed there.
+5. Open a pull request against `main`.
 
-If you come across any problems or have inquiries regarding this CDN, feel free to open an issue on the GitHub repository. The maintainers of this project will make their best efforts to assist you promptly.
+Please consider any licensing or trademark restrictions on the logos you contribute.
+
+## Issues and support
+
+Open an issue on this repository if a logo is wrong, out of date or missing.
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE). By contributing to this repository, you agree to distribute your contributions under the same license.
+This repository is licensed under the [MIT License](LICENSE). By contributing, you agree to distribute your contributions under the same license.
